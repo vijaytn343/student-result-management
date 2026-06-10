@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "Student Result Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Student APIs",
+      "item": [
+        {
+          "name": "Add Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/api/students", "host": ["localhost"], "port": "8080", "path": ["api", "students"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vijay TN\",\n  \"email\": \"vijay@example.com\",\n  \"department\": \"Computer Science\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/students", "host": ["localhost"], "port": "8080", "path": ["api", "students"] }
+          }
+        },
+        {
+          "name": "Get Student By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/students/1", "host": ["localhost"], "port": "8080", "path": ["api", "students", "1"] }
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/api/students/1", "host": ["localhost"], "port": "8080", "path": ["api", "students", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vijay Updated\",\n  \"email\": \"vijayupdated@example.com\",\n  \"department\": \"Information Technology\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:8080/api/students/1", "host": ["localhost"], "port": "8080", "path": ["api", "students", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Result APIs",
+      "item": [
+        {
+          "name": "Add Result",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/api/students/1/results", "host": ["localhost"], "port": "8080", "path": ["api", "students", "1", "results"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Java Programming\",\n  \"marks\": 85\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Results By Student",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/students/1/results", "host": ["localhost"], "port": "8080", "path": ["api", "students", "1", "results"] }
+          }
+        },
+        {
+          "name": "Get Result By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/results/1", "host": ["localhost"], "port": "8080", "path": ["api", "results", "1"] }
+          }
+        },
+        {
+          "name": "Update Result",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/api/results/1", "host": ["localhost"], "port": "8080", "path": ["api", "results", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Advanced Java\",\n  \"marks\": 92\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Result",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:8080/api/results/1", "host": ["localhost"], "port": "8080", "path": ["api", "results", "1"] }
+          }
+        },
+        {
+          "name": "Add Result - Validation Error (marks > 100)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/api/students/1/results", "host": ["localhost"], "port": "8080", "path": ["api", "students", "1", "results"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Maths\",\n  \"marks\": 150\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Student - Validation Error (blank name)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/api/students", "host": ["localhost"], "port": "8080", "path": ["api", "students"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"test@example.com\",\n  \"department\": \"ECE\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
